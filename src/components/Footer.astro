@@ -1,0 +1,86 @@
+---
+import { CONTACT, whatsappUrl } from "../consts";
+
+const year = new Date().getFullYear();
+const waUrl = whatsappUrl("Bonjour Secure'IT.");
+
+const nav = [
+    { label: "Services", href: "#services" },
+    { label: "Réalisations", href: "#realisations" },
+    { label: "À propos", href: "#a-propos" },
+    { label: "Contact", href: "#contact" },
+];
+---
+
+<footer class="bg-ink-strong text-white">
+    <div class="mx-auto max-w-6xl px-6 py-14">
+        <div class="grid gap-10 md:grid-cols-3">
+            <div>
+                <p class="font-display text-2xl font-bold">
+                    Secure<span class="text-brand">'IT</span>
+                </p>
+                <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/60">
+                    Une nouvelle vision de la sécurité informatique. La
+                    technologie au service de la sécurité de votre entreprise.
+                </p>
+            </div>
+
+            <div>
+                <p
+                    class="text-xs font-semibold uppercase tracking-wider text-white/40"
+                >
+                    Navigation
+                </p>
+                <ul class="mt-4 space-y-2.5 text-sm">
+                    {
+                        nav.map((item) => (
+                            <li>
+                                <a
+                                    href={item.href}
+                                    class="text-white/70 transition-colors hover:text-brand"
+                                >
+                                    {item.label}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+
+            <div>
+                <p
+                    class="text-xs font-semibold uppercase tracking-wider text-white/40"
+                >
+                    Contact
+                </p>
+                <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+                    <li>
+                        <a
+                            href={CONTACT.phoneHref}
+                            class="transition-colors hover:text-brand"
+                            >{CONTACT.phoneDisplay}</a>
+                    </li>
+                    <li>
+                        <a
+                            href={`mailto:${CONTACT.email}`}
+                            class="transition-colors hover:text-brand"
+                            >{CONTACT.email}</a>
+                    </li>
+                    <li>
+                        <a
+                            href={waUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="transition-colors hover:text-brand"
+                            >WhatsApp</a>
+                    </li>
+                    <li class="text-white/50">Dakar, Sénégal</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-12 border-t border-white/10 pt-6 text-sm text-white/40">
+            © {year} Secure'IT. Tous droits réservés.
+        </div>
+    </div>
+</footer>

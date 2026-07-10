@@ -1,5 +1,4 @@
 ---
-// src/layouts/BaseLayout.astro
 import "../styles/global.css";
 
 interface Props {
@@ -7,14 +6,15 @@ interface Props {
     description?: string;
 }
 
-const siteUrl = "https://secure-it.com"; // provisoire, a remplacer par le vrai domaine
+const siteUrl = "https://votre-domaine.sn"; // A REMPLACER par le vrai domaine une fois choisi
 
 const {
-    title = "Secure'IT, securite informatique et electronique au Senegal",
-    description = "Societe senegalaise de securite informatique et electronique: controle d'acces, videosurveillance, audit et reseaux pour entreprises, ONG et institutions.",
+    title = "Secure'IT, sécurité informatique et électronique au Sénégal",
+    description = "Société sénégalaise de sécurité informatique et électronique : contrôle d'accès, vidéosurveillance, réseaux, audit et intégration de solutions pour entreprises, ONG et institutions.",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImage = new URL("/og-image.jpg", siteUrl).toString();
 ---
 
 <!doctype html>
@@ -25,6 +25,7 @@ const canonical = new URL(Astro.url.pathname, siteUrl).toString();
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="canonical" href={canonical} />
         <meta name="generator" content={Astro.generator} />
+        <meta name="theme-color" content="#141417" />
 
         <title>{title}</title>
         <meta name="description" content={description} />
@@ -33,8 +34,14 @@ const canonical = new URL(Astro.url.pathname, siteUrl).toString();
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content="/og-image.jpg" />
+        <meta property="og:image" content={ogImage} />
         <meta property="og:locale" content="fr_FR" />
+        <meta property="og:site_name" content="Secure'IT" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

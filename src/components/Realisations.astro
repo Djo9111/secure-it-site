@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import cablage from "../assets/realisations/cablage-baie-brassage.jpg";
+import installation from "../assets/realisations/installation-equipements.jpg";
+import camera from "../assets/realisations/videosurveillance-camera.jpg";
+import etude from "../assets/realisations/etude-releve-site.jpg";
+import config from "../assets/realisations/configuration-mise-en-service.jpg";
+import baie from "../assets/realisations/baie-infrastructure-reseau.jpg";
+
+// Pour ajouter une realisation: importer la photo ci-dessus, puis ajouter une entree ici.
+const realisations = [
+    {
+        src: cablage,
+        alt: "Technicien cablant une baie de brassage",
+        caption: "Câblage réseau et baie de brassage",
+    },
+    {
+        src: camera,
+        alt: "Camera de videosurveillance installee en exterieur",
+        caption: "Vidéosurveillance, caméra extérieure",
+    },
+    {
+        src: baie,
+        alt: "Baie de brassage avec cablage structure",
+        caption: "Infrastructure et baie de brassage",
+    },
+    {
+        src: installation,
+        alt: "Installation d'un equipement au plafond",
+        caption: "Installation d'équipements",
+    },
+    {
+        src: etude,
+        alt: "Technicien realisant un releve sur chantier",
+        caption: "Étude et relevé sur site",
+    },
+    {
+        src: config,
+        alt: "Configuration d'un equipement sur site",
+        caption: "Configuration et mise en service",
+    },
+];
+---
+
+<section id="realisations" class="bg-white py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-6">
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand">
+            Sur le terrain
+        </p>
+        <h2
+            class="mt-3 max-w-2xl font-display text-3xl font-bold text-ink-strong sm:text-4xl"
+        >
+            Quelques-unes de nos réalisations
+        </h2>
+        <p class="mt-4 max-w-2xl text-muted">
+            Des installations concrètes, de la baie de brassage à la
+            vidéosurveillance, menées de l'étude jusqu'à la mise en service.
+        </p>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {
+                realisations.map((item, i) => (
+                    <figure
+                        class="reveal overflow-hidden rounded-xl border border-line bg-white"
+                        style={`transition-delay: ${i * 80}ms`}
+                    >
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <Image
+                                src={item.src}
+                                alt={item.alt}
+                                class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                            />
+                        </div>
+                        <figcaption class="px-4 py-3 text-sm text-muted">
+                            {item.caption}
+                        </figcaption>
+                    </figure>
+                ))
+            }
+        </div>
+    </div>
+</section>

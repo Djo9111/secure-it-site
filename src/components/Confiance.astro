@@ -1,0 +1,37 @@
+---
+const cibles = [
+    { label: "Entreprises", sub: "PME & PMI" },
+    { label: "ONG", sub: "& associations" },
+    { label: "État", sub: "& institutions" },
+    { label: "Particuliers", sub: "& niches" },
+];
+---
+
+<section class="bg-ink py-16 text-white md:py-20">
+    <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal text-center">
+            <p
+                class="text-sm font-semibold uppercase tracking-widest text-brand"
+            >
+                Ils nous font confiance
+            </p>
+            <h2 class="mt-3 font-display text-2xl font-bold sm:text-3xl">
+                Un accompagnement pour chaque structure
+            </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4">
+            {
+                cibles.map((c, i) => (
+                    <div
+                        class="reveal rounded-2xl border border-white/10 bg-white/5 px-6 py-8 text-center"
+                        style={`transition-delay: ${i * 80}ms`}
+                    >
+                        <p class="font-display text-xl font-bold">{c.label}</p>
+                        <p class="mt-1 text-sm text-white/50">{c.sub}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
