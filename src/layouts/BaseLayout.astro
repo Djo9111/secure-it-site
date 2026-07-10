@@ -1,0 +1,49 @@
+---
+// src/layouts/BaseLayout.astro
+import "../styles/global.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const siteUrl = "https://secure-it.com"; // provisoire, a remplacer par le vrai domaine
+
+const {
+    title = "Secure'IT, securite informatique et electronique au Senegal",
+    description = "Societe senegalaise de securite informatique et electronique: controle d'acces, videosurveillance, audit et reseaux pour entreprises, ONG et institutions.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="canonical" href={canonical} />
+        <meta name="generator" content={Astro.generator} />
+
+        <title>{title}</title>
+        <meta name="description" content={description} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content="/og-image.jpg" />
+        <meta property="og:locale" content="fr_FR" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body class="min-h-screen antialiased">
+        <slot />
+    </body>
+</html>

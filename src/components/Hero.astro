@@ -1,0 +1,59 @@
+---
+import NetworkCanvas from "./NetworkCanvas.jsx";
+import { CONTACT, whatsappUrl } from "../consts";
+
+const waUrl = whatsappUrl(
+    "Bonjour Secure'IT, je souhaite un renseignement sur vos services.",
+);
+---
+
+<section
+    id="top"
+    class="relative isolate overflow-hidden bg-ink-strong text-white"
+>
+    <div class="pointer-events-none absolute inset-0">
+        <NetworkCanvas client:visible />
+    </div>
+
+    <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-strong/30 via-ink-strong/60 to-ink-strong"
+    >
+    </div>
+
+    <div
+        class="relative mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-28 md:py-40"
+    >
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand">
+            Sécurité informatique &amp; électronique
+        </p>
+
+        <h1
+            class="max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl md:text-6xl"
+        >
+            Une nouvelle vision de la sécurité informatique
+        </h1>
+
+        <p class="max-w-2xl text-lg leading-relaxed text-white/70">
+            La technologie au service de la sécurité de votre entreprise.
+            Contrôle d'accès, vidéosurveillance, réseaux et audit, de l'étude du
+            besoin jusqu'à l'intégration.
+        </p>
+
+        <div class="mt-2 flex flex-wrap items-center gap-4">
+            <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+            >
+                Demander un devis sur WhatsApp
+            </a>
+            <a
+                href={CONTACT.phoneHref}
+                class="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+                Appeler le {CONTACT.phoneDisplay}
+            </a>
+        </div>
+    </div>
+</section>
