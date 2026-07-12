@@ -3,7 +3,7 @@ export const CONTACT = {
     phoneDisplay: "+221 77 659 87 50",
     phoneHref: "tel:+221776598750",
     whatsappNumber: "221776598750",
-    email: "lmagicien526@gmail.com",
+    email: "secureitsn@gmail.com",
 };
 
 export function whatsappUrl(message: string) {
